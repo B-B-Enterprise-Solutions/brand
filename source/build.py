@@ -38,6 +38,18 @@ out = here.parent
 style = "<style>g{fill:#000}@media (prefers-color-scheme:dark){g{fill:#fff}}</style>"
 (out / "logo/bnb-mark.svg").write_text(svg(vb, mark(), style))
 
+# Header variants (shell bars, SAP Build Work Zone): tight box and an explicit
+# intrinsic size, 32 px high. Without width/height an SVG in a flex header with
+# max-width:100% can collapse to zero width.
+hb = (MX, MY, MW, MH)
+hh = 32
+hw = round(hh * MW / MH, 1)
+def sized(vbox, body, w, h):
+    return svg(vbox, body).replace('<svg xmlns="http://www.w3.org/2000/svg" ',
+                                   f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" ', 1)
+(out / "logo/bnb-mark-header-black.svg").write_text(sized(hb, mark("#000"), hw, hh))
+(out / "logo/bnb-mark-header-white.svg").write_text(sized(hb, mark("#fff"), hw, hh))
+
 # Favicon / app icon: white mark on a black rounded square, mark at 66% of the width.
 fill = 0.66
 side = max(MW / fill, MH / (fill * 0.95))

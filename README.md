@@ -11,6 +11,8 @@ The official **B|B mark** of B&B Enterprise Solutions, ready to use: vector (SVG
 | `logo/bnb-mark-black.svg` · `.png` | Mark on light backgrounds |
 | `logo/bnb-mark-white.svg` · `.png` | Mark on dark backgrounds |
 | `logo/bnb-mark.svg` | Follows the viewer's system theme (black on light, white on dark) |
+| `logo/bnb-mark-header-black.svg` · `.png` | **Headers and shell bars** (SAP Build Work Zone, Fiori launchpad) on light themes: 37 × 32 px, tight box, size declared in the file (PNG at 2×: 74 × 64) |
+| `logo/bnb-mark-header-white.svg` · `.png` | Same, for dark themes and dark header bars |
 | `favicon/favicon.svg` · `favicon-32.png` | Browser favicon (white mark on a black rounded square) |
 | `favicon/app-icon.svg` · `apple-touch-icon.png` (180) · `icon-512.png` | App and home-screen icons (square; the platform rounds the corners) |
 | `social/github-avatar.png` | Avatar of the GitHub organization (1000 × 1000) |
@@ -21,7 +23,7 @@ Public URL of any file: `https://b-b-enterprise-solutions.github.io/brand/<path>
 ## How to use it
 
 - **Link or copy these files; never redraw the mark.** Older hand-drawn versions (equal bowls in both B's, for example the former `MurilloNadalBnB/SVG-Logo` and the GENB mock's `webapp/img/logo*.svg`) are not faithful to the brand.
-- **SAP Build Work Zone** (site logo, favicon): use the URLs above, or upload the PNG.
+- **SAP Build Work Zone** (site logo, favicon): use the **header** variants (`logo/bnb-mark-header-black.svg`, or `-white` on a dark header). The general `bnb-mark-*.svg` files have no declared size and can collapse to zero width in a header bar. If the site does not accept SVG, use the header PNG.
 - **Inside applications** (UI5, Fiori, CAP): copy the SVG into the app instead of loading it from this site at runtime. Customer networks and content security policies may block `github.io`.
 - Keep clear space around the mark of at least the width of the divider gap; do not stretch, recolor (other than black or white), add effects or rotate it.
 - Text next to the mark: **Montserrat**.
