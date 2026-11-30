@@ -13,6 +13,8 @@ const jobs = [
   ["logo/bnb-mark-white.svg", "logo/bnb-mark-white.png", 1024, 888],
   ["logo/bnb-mark-header-black.svg", "logo/bnb-mark-header-black.png", 74, 64],   // 32 px high at 2x
   ["logo/bnb-mark-header-white.svg", "logo/bnb-mark-header-white.png", 74, 64],
+  ["logo/bnb-mark-header-bold-black.svg", "logo/bnb-mark-header-bold-black.png", 74, 64],
+  ["logo/bnb-mark-header-bold-white.svg", "logo/bnb-mark-header-bold-white.png", 74, 64],
 ];
 const browser = await chromium.launch({ channel: "chrome" });
 for (const [src, out, w, h] of jobs) {

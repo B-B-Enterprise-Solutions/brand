@@ -20,9 +20,14 @@ MX, MY, MW, MH = 80, 91, 1905, 1647       # outline of the whole mark
 DIV = '<rect x="1022.5" y="91" width="13" height="1647"/>'
 TITLE = "<title>B&amp;B Enterprise Solutions</title>"
 
-def mark(fill=None):
+def mark(fill=None, extra=0):
+    """extra = additional outline weight in logo px (optical boldening for small sizes)."""
     f = f' fill="{fill}"' if fill else ""
-    return f'<g{f}>{L}{R}{DIV}</g>'
+    if not extra:
+        return f'<g{f}>{L}{R}{DIV}</g>'
+    st = f' stroke="{fill}" stroke-width="{extra}" stroke-linejoin="round"'
+    div = f'<rect x="{1029 - (13 + extra) / 2}" y="{91 - extra / 2}" width="{13 + extra}" height="{1647 + extra}"/>'
+    return f'<g{f}><g{st}>{L}{R}</g>{div}</g>'
 
 def svg(vb, body, extra=""):
     x, y, w, h = vb
@@ -49,6 +54,13 @@ def sized(vbox, body, w, h):
                                    f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" ', 1)
 (out / "logo/bnb-mark-header-black.svg").write_text(sized(hb, mark("#000"), hw, hh))
 (out / "logo/bnb-mark-header-white.svg").write_text(sized(hb, mark("#fff"), hw, hh))
+# Bold header variants: same drawing with the strokes thickened by 60 logo px, so the
+# mark keeps the visual weight of a bold title at 32 px (the brand stroke is under 1 px there).
+BOLD = 60
+bb = (MX - BOLD / 2, MY - BOLD / 2, MW + BOLD, MH + BOLD)
+bw = round(hh * bb[2] / bb[3], 1)
+(out / "logo/bnb-mark-header-bold-black.svg").write_text(sized(bb, mark("#000", BOLD), bw, hh))
+(out / "logo/bnb-mark-header-bold-white.svg").write_text(sized(bb, mark("#fff", BOLD), bw, hh))
 
 # Favicon / app icon: white mark on a black rounded square, mark at 66% of the width.
 fill = 0.66
