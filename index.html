@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B&amp;B brand assets</title>
+<link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --fg:#111; --muted:#666; --line:#e5e5e5; --bg:#fff; }
+  body { margin:0; font-family:Montserrat, system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:980px; margin:0 auto; padding:40px 16px 64px; }
+  h1 { font-weight:600; letter-spacing:.02em; margin:0 0 4px; }
+  p { color:var(--muted); line-height:1.6; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin-top:24px; }
+  .card { border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .card .img { height:160px; display:flex; align-items:center; justify-content:center; }
+  .card .img img { max-height:110px; max-width:80%; }
+  .dark { background:#000; } .light { background:#fff; } .checker { background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0/16px 16px; }
+  .card .meta { padding:10px 12px; font-size:13px; border-top:1px solid var(--line); }
+  code { font-size:12px; word-break:break-all; }
+</style>
+</head>
+<body>
+<main>
+  <img src="logo/bnb-mark-black.svg" alt="B&amp;B" height="48">
+  <h1>B&amp;B brand assets</h1>
+  <p>Official B|B mark of B&amp;B Enterprise Solutions, drawn from the brand font. Link to these files instead of copying or redrawing them. Usage rules and sources: see the repository README.</p>
+  <div class="grid">
+    <div class="card"><div class="img light"><img src="logo/bnb-mark-black.svg" alt=""></div><div class="meta">Mark, black<br><code>logo/bnb-mark-black.svg</code> · <a href="logo/bnb-mark-black.png">PNG</a></div></div>
+    <div class="card"><div class="img dark"><img src="logo/bnb-mark-white.svg" alt=""></div><div class="meta">Mark, white<br><code>logo/bnb-mark-white.svg</code> · <a href="logo/bnb-mark-white.png">PNG</a></div></div>
+    <div class="card"><div class="img checker"><img src="logo/bnb-mark.svg" alt=""></div><div class="meta">Mark, follows the system theme<br><code>logo/bnb-mark.svg</code></div></div>
+    <div class="card"><div class="img checker"><img src="favicon/favicon.svg" alt=""></div><div class="meta">Favicon / app icon<br><code>favicon/favicon.svg</code> · <a href="favicon/favicon-32.png">32</a> · <a href="favicon/apple-touch-icon.png">180</a> · <a href="favicon/icon-512.png">512</a></div></div>
+    <div class="card"><div class="img dark"><img src="social/github-avatar.png" alt=""></div><div class="meta">GitHub avatar<br><code>social/github-avatar.png</code></div></div>
+    <div class="card"><div class="img dark"><img src="social/github-banner.png" alt="" style="max-width:95%"></div><div class="meta">GitHub banner<br><code>social/github-banner.png</code></div></div>
+  </div>
+  <p style="margin-top:32px;font-size:13px">© 2026 B&amp;B Enterprise Solutions. All rights reserved. · <a href="https://bnb-eu.com">bnb-eu.com</a></p>
+</main>
+</body>
+</html>

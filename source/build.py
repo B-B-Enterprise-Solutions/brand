@@ -1,0 +1,51 @@
+"""Builds every B|B mark file of this repository from the brand font's "B" outline.
+
+The "B" is the real outline of the brand font, Code Light, extracted with fontTools into
+B.path (SVG path in font units) and B.bounds (x0 y0 x1 y1). The font file itself is not
+in this repository. Proportions were measured on the official logo (bnb-eu.com/logos-03.png,
+2084 px wide): left B box x80 y342 h962; right B = left B turned 180 degrees and 19% of
+the letter height lower; divider x1023 y91 w13 h1647 (1.71x the letter height).
+
+Run from this folder: python3 build.py   (writes into ../logo and ../favicon)
+"""
+from pathlib import Path
+
+here = Path(__file__).parent
+d = (here / "B.path").read_text().strip()
+x0, y0, x1, y1 = map(float, (here / "B.bounds").read_text().split())
+s = 962 / (y1 - y0)                       # font units -> logo px
+L = f'<path d="{d}" transform="translate({80 - x0 * s:.3f} {342 + y1 * s:.3f}) scale({s:.5f} {-s:.5f})"/>'
+R = f'<path d="{d}" transform="translate({1985 + x0 * s:.3f} {1487 - y1 * s:.3f}) scale({-s:.5f} {s:.5f})"/>'
+MX, MY, MW, MH = 80, 91, 1905, 1647       # outline of the whole mark
+DIV = '<rect x="1022.5" y="91" width="13" height="1647"/>'
+TITLE = "<title>B&amp;B Enterprise Solutions</title>"
+
+def mark(fill=None):
+    f = f' fill="{fill}"' if fill else ""
+    return f'<g{f}>{L}{R}{DIV}</g>'
+
+def svg(vb, body, extra=""):
+    x, y, w, h = vb
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x:.1f} {y:.1f} {w:.1f} {h:.1f}" '
+            f'role="img" aria-label="B&amp;B Enterprise Solutions">{TITLE}{extra}{body}</svg>\n')
+
+pad = 20
+vb = (MX - pad, MY - pad, MW + 2 * pad, MH + 2 * pad)
+out = here.parent
+(out / "logo/bnb-mark-black.svg").write_text(svg(vb, mark("#000")))
+(out / "logo/bnb-mark-white.svg").write_text(svg(vb, mark("#fff")))
+# Follows the viewer's system theme (black on light, white on dark).
+style = "<style>g{fill:#000}@media (prefers-color-scheme:dark){g{fill:#fff}}</style>"
+(out / "logo/bnb-mark.svg").write_text(svg(vb, mark(), style))
+
+# Favicon / app icon: white mark on a black rounded square, mark at 66% of the width.
+fill = 0.66
+side = max(MW / fill, MH / (fill * 0.95))
+cx, cy = MX + MW / 2, MY + MH / 2
+fx, fy = cx - side / 2, cy - side / 2
+bg = f'<rect x="{fx:.1f}" y="{fy:.1f}" width="{side:.1f}" height="{side:.1f}" rx="{side * 0.14:.1f}" fill="#000"/>'
+(out / "favicon/favicon.svg").write_text(svg((fx, fy, side, side), mark("#fff"), bg))
+# App icon: same, square corners (iOS and Android apply their own mask).
+sq = f'<rect x="{fx:.1f}" y="{fy:.1f}" width="{side:.1f}" height="{side:.1f}" fill="#000"/>'
+(out / "favicon/app-icon.svg").write_text(svg((fx, fy, side, side), mark("#fff"), sq))
+print("ok")
