@@ -72,4 +72,10 @@ bg = f'<rect x="{fx:.1f}" y="{fy:.1f}" width="{side:.1f}" height="{side:.1f}" rx
 # App icon: same, square corners (iOS and Android apply their own mask).
 sq = f'<rect x="{fx:.1f}" y="{fy:.1f}" width="{side:.1f}" height="{side:.1f}" fill="#000"/>'
 (out / "favicon/app-icon.svg").write_text(svg((fx, fy, side, side), mark("#fff"), sq))
+# Header badge (shell bars on any theme): the bold white mark on a black rounded square, 32 x 32 px
+# declared. A dark square reads well on light and dark themes alike, so one file serves both. The mark
+# is smaller here than in the plain header variants, so its strokes are thickened more (same px weight).
+BADGE_BOLD = 90
+(out / "logo/bnb-mark-header-badge.svg").write_text(
+    sized((fx, fy, side, side), mark("#fff", BADGE_BOLD), hh, hh).replace(TITLE, TITLE + bg, 1))
 print("ok")
