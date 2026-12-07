@@ -14,7 +14,7 @@ The official **B|B mark** of B&B Enterprise Solutions, ready to use: vector (SVG
 | `logo/bnb-mark-header-black.svg` · `.png` | **Headers and shell bars** (SAP Build Work Zone, Fiori launchpad) on light themes: 37 × 32 px, tight box, size declared in the file (PNG at 2×: 74 × 64) |
 | `logo/bnb-mark-header-white.svg` · `.png` | Same, for dark themes and dark header bars |
 | `logo/bnb-mark-header-bold-black.svg` · `.png` / `-bold-white` | **Bold header variants (recommended in headers):** same drawing with the strokes optically thickened, so the mark keeps the weight of a bold title at 32 px |
-| `logo/bnb-mark-header-badge.svg` | **Header badge for any theme:** the bold white mark on a black rounded square, 32 × 32 px declared. One file for light and dark themes (for example a Work Zone site whose users switch themes). SVG only for now |
+| `logo/bnb-mark-header-badge.svg` | **Header badge for any theme:** the white mark (brand stroke) on a black rounded square, 32 × 32 px declared. One file for light and dark themes (for example a Work Zone site whose users switch themes). SVG only for now |
 | `favicon/favicon.svg` · `favicon-32.png` | Browser favicon (white mark on a black rounded square) |
 | `favicon/app-icon.svg` · `apple-touch-icon.png` (180) · `icon-512.png` | App and home-screen icons (square; the platform rounds the corners) |
 | `social/github-avatar.png` | Avatar of the GitHub organization (1000 × 1000) |
