@@ -74,9 +74,9 @@ sq = f'<rect x="{fx:.1f}" y="{fy:.1f}" width="{side:.1f}" height="{side:.1f}" fi
 (out / "favicon/app-icon.svg").write_text(svg((fx, fy, side, side), mark("#fff"), sq))
 # Header badge (shell bars on any theme): the white mark on a black rounded square, 32 x 32 px declared.
 # A dark square reads well on light and dark themes alike, so one file serves both. Tried in Work Zone's
-# shell bar on 2026-12-07: a stroke of +90 looked heavy, the plain brand stroke and +45 too faint; +70 was chosen.
+# shell bar on 2026-12-07: a stroke of +90 looked heavy, the plain brand stroke and +45 too faint, +70 slightly heavy; +60 was chosen.
 # The mark fills more of the square (74%) than in the favicon, so it stays legible at 32 px.
-BADGE_BOLD, badge_fill = 70, 0.74
+BADGE_BOLD, badge_fill = 60, 0.74
 bside = max((MW + BADGE_BOLD) / badge_fill, (MH + BADGE_BOLD) / (badge_fill * 0.95))
 bx, by = cx - bside / 2, cy - bside / 2
 bbg = f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bside:.1f}" height="{bside:.1f}" rx="{bside * 0.14:.1f}" fill="#000"/>'
