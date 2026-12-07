@@ -72,9 +72,14 @@ bg = f'<rect x="{fx:.1f}" y="{fy:.1f}" width="{side:.1f}" height="{side:.1f}" rx
 # App icon: same, square corners (iOS and Android apply their own mask).
 sq = f'<rect x="{fx:.1f}" y="{fy:.1f}" width="{side:.1f}" height="{side:.1f}" fill="#000"/>'
 (out / "favicon/app-icon.svg").write_text(svg((fx, fy, side, side), mark("#fff"), sq))
-# Header badge (shell bars on any theme): the white mark, brand stroke, on a black rounded square,
-# 32 x 32 px declared. A dark square reads well on light and dark themes alike, so one file serves both.
-# The bold stroke was tried first and looked heavy in Work Zone's shell bar (2026-12-07).
+# Header badge (shell bars on any theme): the white mark on a black rounded square, 32 x 32 px declared.
+# A dark square reads well on light and dark themes alike, so one file serves both. Tried in Work Zone's
+# shell bar on 2026-12-07: a stroke of +90 looked heavy, the plain brand stroke too faint; +45 is the middle.
+# The mark fills more of the square (74%) than in the favicon, so it stays legible at 32 px.
+BADGE_BOLD, badge_fill = 45, 0.74
+bside = max((MW + BADGE_BOLD) / badge_fill, (MH + BADGE_BOLD) / (badge_fill * 0.95))
+bx, by = cx - bside / 2, cy - bside / 2
+bbg = f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bside:.1f}" height="{bside:.1f}" rx="{bside * 0.14:.1f}" fill="#000"/>'
 (out / "logo/bnb-mark-header-badge.svg").write_text(
-    sized((fx, fy, side, side), mark("#fff"), hh, hh).replace(TITLE, TITLE + bg, 1))
+    sized((bx, by, bside, bside), mark("#fff", BADGE_BOLD), hh, hh).replace(TITLE, TITLE + bbg, 1))
 print("ok")
